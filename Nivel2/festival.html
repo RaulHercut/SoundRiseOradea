@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundRise Oradea - Festival</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        :root {
+            --card-bg: rgba(255, 255, 255, 0.15);
+            --text-white: #ffffff;
+            --accent-yellow: #f1c40f;
+            --accent-blue: #0095f8;
+            --accent-green: #0095f8;
+            --accent-red: #09f1e9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .main-title {
+            text-align: center;
+            margin: 50px 0;
+            font-size: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 300px;
+        }
+
+        .card h2 {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .section-label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+
+        .yellow-text {
+            color: var(--accent-yellow);
+        }
+
+        .blue-text {
+            color: var(--accent-blue);
+        }
+
+        .green-text {
+            color: var(--accent-green);
+        }
+
+        .red-text {
+            color: var(--accent-red);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .bullet-list li::before {
+            content: "•";
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .map-section {
+            text-align: center;
+            margin-top: 50px;
+            padding: 0 20px;
+        }
+
+        .map-placeholder {
+            max-width: 600px;
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .main-title {
+                font-size: calc(2rem - 10px);
+                margin: 30px 0;
+            }
+
+            .container {
+                gap: 15px;
+                padding: 0 15px;
+                max-width: 700px;
+            }
+
+            .card {
+                padding: 15px;
+                min-height: 220px;
+                border-radius: 15px;
+            }
+
+            .card h2 {
+                font-size: calc(1.1rem - 4px);
+                margin-bottom: 12px;
+            }
+
+            .card p {
+                font-size: 0.85rem;
+                line-height: 1.4;
+            }
+
+            .section-label {
+                font-size: 0.85rem;
+                margin-top: 10px;
+            }
+
+            .bullet-list li {
+                font-size: 0.85rem;
+            }
+
+            .bullet-list li::before {
+                margin-right: 8px;
+            }
+
+            .map-placeholder {
+                max-width: 400px;
+                margin-bottom: 15px;
+            }
+
+            .map-section {
+                margin-top: 30px;
+            }
+
+            .map-section p {
+                font-size: 0.85rem;
+                text-align: center !important;
+            }
+
+            .btn-regulament {
+                font-size: 0.85rem;
+                padding: 8px 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-title {
+                font-size: 1.8rem;
+                margin: 25px 0;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 0 15px;
+                max-width: 400px;
+            }
+
+            .card {
+                padding: 20px;
+                min-height: auto;
+            }
+
+            .card h2 {
+                font-size: 1rem;
+                margin-bottom: 15px;
+            }
+
+            .card p {
+                font-size: 0.85rem;
+            }
+
+            .section-label {
+                font-size: 0.8rem;
+                margin-top: 12px;
+            }
+
+            .bullet-list li {
+                font-size: 0.8rem;
+            }
+
+            .map-placeholder {
+                max-width: 280px;
+                margin: 0 auto 15px;
+            }
+
+            .map-section {
+                margin-top: 30px;
+                padding: 0 15px;
+            }
+
+            .map-section p {
+                font-size: 0.85rem;
+                text-align: center !important;
+            }
+
+            .btn-regulament {
+                font-size: 0.8rem;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="../Nivel1/index.html">
+                    <img src="../Poze/bannerHeader.png" alt="SoundRise Oradea" class="logo-banner" width="250px">
+                </a>
+            </div>
+            <button class="hamburger-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="../Nivel1/index.html">SoundRise</a></li>
+                    <li><a href="../Nivel2/festival.html" class="active">Festival</a></li>
+                    <li><a href="../Nivel2/program.html">Program</a></li>
+                    <li><a href="../Nivel2/artisti.html">Artiști</a></li>
+                    <li><a href="../Nivel2/bilete.html">Bilete</a></li>
+                    <li><a href="../Nivel2/blog.html">Blog</a></li>
+                    <li><a href="../Nivel2/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="mobile-menu-overlay">
+        <button class="mobile-menu-close" aria-label="Close menu">×</button>
+        <nav>
+            <ul>
+                <li><a href="../Nivel1/index.html">SoundRise</a></li>
+                <li><a href="../Nivel2/festival.html" class="active">Festival</a></li>
+                <li><a href="../Nivel2/program.html">Program</a></li>
+                <li><a href="../Nivel2/artisti.html">Artiști</a></li>
+                <li><a href="../Nivel2/bilete.html">Bilete</a></li>
+                <li><a href="../Nivel2/blog.html">Blog</a></li>
+                <li><a href="../Nivel2/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <h1 class="main-title">Informații importante</h1>
+
+    <main class="container">
+        <div class="card">
+            <h2>Transport & Cazare</h2>
+            <span class="section-label yellow-text">Transport</span>
+            <p>Folosește autobuzul 🚌</p>
+
+            <span class="section-label green-text">Parcare</span>
+            <p>Locuri limitate!<br>Recomandăm transportul public.</p>
+
+            <span class="section-label blue-text">Cazare</span>
+            <p>Alege între camping oficial ⛺, hoteluri partenere 🏨 sau pensiuni locale.</p>
+        </div>
+
+        <div class="card">
+            <h2 class="red-text">Reguli & siguranță</h2>
+            <span class="section-label red-text">🚫 Interzis</span>
+            <p>Sticle, arme, substanțe ilegale, animale (excepție câini ghizi).</p>
+
+            <span class="section-label green-text">✅ Permis</span>
+            <p>Sticle goale (pentru refill la punctele de apă 💧), pelerine de ploaie.</p>
+
+            <span class="section-label green-text">Siguranță</span>
+            <p>Respectă indicatoarele și ieșirile de urgență. Contactează securitatea la nevoie.</p>
+        </div>
+
+        <div class="card">
+            <h2 class="green-text">Hartă & orientare</h2>
+            <span class="section-label">Zone Principale</span>
+            <p>Scena Mare, Food Court, Zona VIP, Toalete, Puncte de Prim Ajutor.</p>
+            <br>
+            <p>Mai jos găsești harta detaliată a festivalului</p>
+        </div>
+
+        <div class="card">
+            <h2 class="blue-text">Acces persoane cu dizabilități</h2>
+            <ul class="bullet-list">
+                <li>Alei de acces facilitate.</li>
+                <li>Platforme speciale la Scena Mare.</li>
+                <li>Toalete adaptate și parcare dedicată.</li>
+            </ul>
+        </div>
+    </main>
+
+    <section class="map-section">
+        <img src="../Poze/Poza Waves.jpg" alt="Harta SoundRise" class="map-placeholder" id="festivalMap">
+
+        <div class="footer-cta">
+            <p>Informează-te mai mult pentru a te putea bucura de experiența SoundRise la maximum!</p>
+            <a href="../Nivel3/regulament.html" class="btn-regulament">Vezi regulamentul</a>
+        </div>
+    </section>
+
+    <footer>
+        <nav class="footer-nav">
+            <a href="../Nivel1/index.html">SoundRise</a>
+            <a href="../Nivel2/festival.html" class="active">Festival</a>
+            <a href="../Nivel2/program.html">Program</a>
+            <a href="../Nivel2/artisti.html">Artiști</a>
+            <a href="../Nivel2/bilete.html">Bilete</a>
+            <a href="../Nivel2/blog.html">Blog</a>
+            <a href="../Nivel2/contact.html">Contact</a>
+        </nav>
+        <div class="footer-socials">
+            <a href="https://instagram.com" class="small-icon">
+                <img src="../Poze/instagram.png" alt="Instagram" width="20px" height="20px">
+            </a>
+            <a href="https://facebook.com" class="small-icon">
+                <img src="../Poze/facebook.png" alt="Instagram" width="20px" height="20px">
+            </a>
+            <a href="https://youtube.com" class="small-icon">
+                <img src="../Poze/youtube.png" alt="Instagram" width="20px" height="20px">
+            </a>
+        </div>
+        <div class="footer-line"></div>
+        <p class="copy">© 2026 SoundRise Oradea. Toate drepturile rezervate.</p>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

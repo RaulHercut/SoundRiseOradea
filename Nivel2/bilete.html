@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundRise Oradea - Festival</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        html {
+            overflow-y: scroll;
+        }
+
+        @media (min-width: 1025px) {
+            .nav-container {
+                max-width: 95% !important;
+                padding: 0 2% !important;
+                gap: 0 !important;
+            }
+
+            .logo {
+                margin-right: 0 !important;
+                flex-shrink: 0;
+            }
+
+            nav {
+                margin-left: auto !important;
+                flex-shrink: 0;
+            }
+        }
+
+        .nav-container {
+            padding: 0 20px !important;
+            right: 0 !important;
+        }
+
+        nav ul li a {
+            position: relative;
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+            left: 0 !important;
+        }
+
+        nav ul li a.active {
+            color: #d63384;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
+
+        .hero {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .ticket-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.057);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.082);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: capitalize;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .badge-gray {
+            background: rgba(255, 255, 255, 0.271);
+            color: white;
+        }
+
+        .badge-blue {
+            background: rgba(255, 255, 255, 0.271);
+            color: white;
+        }
+
+        .badge-cel-mai-vandut {
+            color: #0929FF;
+        }
+
+        .badge-flexibil {
+            color: #0929FF;
+        }
+
+        .badge-redus {
+            color: #0929FF;
+        }
+
+        .badge-premium {
+            color: #0929FF;
+        }
+
+        .badge-pachet-special {
+            color: #0929FF;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+            min-height: 50px;
+            margin-top: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .price span {
+            font-size: 1rem;
+            margin-left: 5px;
+        }
+
+        .card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        .card ul li {
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .card ul li::before {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .buy-btn {
+            background: #f30606;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .buy-btn:hover {
+            background: #ff5555;
+        }
+
+        .info-section {
+            background: rgba(255, 255, 255, 0.044);
+            border-radius: 60px;
+            padding: 30px 60px;
+            max-width: 1000px;
+            margin: 40px auto;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-section h4 {
+            color: #000000;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .info-section p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .info-section strong {
+            color: #030000;
+        }
+
+        .cta-bottom {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .cta-bottom h2 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .cta-bottom p {
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+
+        .large-btn {
+            background: #ff0202;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 35px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .large-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (min-width: 601px) and (max-width: 1024px) {
+            header {
+                overflow-x: hidden;
+            }
+
+            .nav-container {
+                padding: 0 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li a {
+                left: 0;
+                position: relative;
+            }
+
+            .logo-banner {
+                max-width: 200px;
+            }
+
+            footer {
+                overflow-x: hidden;
+                padding: 20px;
+            }
+
+            .footer-socials {
+                gap: 50px;
+            }
+
+            .ticket-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px 20px;
+                max-width: 700px;
+                margin: 0 auto 60px;
+            }
+
+            .hero h1 {
+                font-size: calc(3.5rem - 8px);
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            .card {
+                padding: 30px 25px;
+            }
+
+            .card h3 {
+                font-size: 1rem;
+                min-height: 45px;
+            }
+
+            .price {
+                font-size: calc(3rem - 8px);
+            }
+
+            .price span {
+                font-size: 0.9rem;
+            }
+
+            .card ul li {
+                font-size: 0.8rem;
+            }
+
+            .buy-btn {
+                font-size: 0.85rem;
+                padding: 12px;
+            }
+
+            .info-section {
+                padding: 25px 50px;
+            }
+
+            .info-section h4 {
+                font-size: 1.1rem;
+            }
+
+            .info-section p {
+                font-size: 0.8rem;
+            }
+
+            .cta-bottom h2 {
+                font-size: calc(2.2rem - 5px);
+            }
+
+            .cta-bottom p {
+                font-size: 1.05rem;
+                text-align: center !important;
+            }
+
+            .large-btn {
+                font-size: 1.15rem;
+                padding: 16px 45px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+                margin-bottom: 8px;
+            }
+
+            .hero p {
+                font-size: 0.85rem;
+            }
+
+            .ticket-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+
+            .card {
+                padding: 20px 15px;
+            }
+
+            .badge {
+                top: 12px;
+                padding: 5px 15px;
+                font-size: 0.6rem;
+            }
+
+            .card h3 {
+                font-size: 0.85rem;
+                min-height: 40px;
+                margin-top: 38px;
+            }
+
+            .price {
+                font-size: 1.8rem;
+                margin-bottom: 15px;
+            }
+
+            .price span {
+                font-size: 0.75rem;
+            }
+
+            .card ul {
+                margin-bottom: 20px;
+            }
+
+            .card ul li {
+                font-size: 0.7rem;
+                margin-bottom: 6px;
+            }
+
+            .buy-btn {
+                font-size: 0.75rem;
+                padding: 10px;
+            }
+
+            .info-section {
+                padding: 15px 20px;
+                border-radius: 30px;
+            }
+
+            .info-section h4 {
+                font-size: 0.9rem;
+            }
+
+            .info-section p {
+                font-size: 0.7rem;
+            }
+
+            .cta-bottom h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta-bottom p {
+                font-size: 0.95rem;
+                text-align: center !important;
+            }
+
+            .large-btn {
+                font-size: 1rem;
+                padding: 14px 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="../Nivel1/index.html">
+                    <img src="../Poze/bannerHeader.png" alt="SoundRise Oradea" class="logo-banner" width="250px">
+                </a>
+            </div>
+            <button class="hamburger-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="../Nivel1/index.html">SoundRise</a></li>
+                    <li><a href="../Nivel2/festival.html">Festival</a></li>
+                    <li><a href="../Nivel2/program.html">Program</a></li>
+                    <li><a href="../Nivel2/artisti.html">Artiști</a></li>
+                    <li><a href="../Nivel2/bilete.html" class="active">Bilete</a></li>
+                    <li><a href="../Nivel2/blog.html">Blog</a></li>
+                    <li><a href="../Nivel2/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="mobile-menu-overlay">
+        <button class="mobile-menu-close" aria-label="Close menu">×</button>
+        <nav>
+            <ul>
+                <li><a href="../Nivel1/index.html">SoundRise</a></li>
+                <li><a href="../Nivel2/festival.html">Festival</a></li>
+                <li><a href="../Nivel2/program.html">Program</a></li>
+                <li><a href="../Nivel2/artisti.html">Artiști</a></li>
+                <li><a href="../Nivel2/bilete.html" class="active">Bilete</a></li>
+                <li><a href="../Nivel2/blog.html">Blog</a></li>
+                <li><a href="../Nivel2/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Bilete</h1>
+            <p>Alege-ți experiența perfectă pentru SoundRise Oradea 2026</p>
+        </section>
+
+        <section class="ticket-grid">
+            <div class="card">
+                <span class="badge badge-gray badge-cel-mai-vandut">Cel mai vândut</span>
+                <h3>Abonament 3 zile</h3>
+                <div class="price">320 <span>RON</span></div>
+                <ul>
+                    <li>Acces general 3 zile</li>
+                    <li>Acces la toate scenele</li>
+                    <li>Acces zona mâncare + băi</li>
+                </ul>
+                <a href="https://www.iabilet.ro/"><button class="buy-btn">Cumpără acum</button></a>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-gray badge-flexibil">Flexibil</span>
+                <h3>Intrare 1 zi</h3>
+                <div class="price">140 <span>RON</span></div>
+                <ul>
+                    <li>Acces General 1 zi</li>
+                    <li>Acces la toate scenele</li>
+                    <li>Alege ziua la checkout</li>
+                </ul>
+                <a href="https://www.iabilet.ro/"><button class="buy-btn">Cumpără acum</button></a>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-gray badge-redus">Redus</span>
+                <h3>Abonament Elevi/ Studenți - 3 zile</h3>
+                <div class="price">240 <span>RON</span></div>
+                <ul>
+                    <li>Acces General 3 Zile</li>
+                    <li>Preț Special Tineri</li>
+                    <li>Necesită carnet vizat</li>
+                </ul>
+                <a href="https://www.iabilet.ro/"><button class="buy-btn">Cumpără acum</button></a>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-gray badge-redus">Redus</span>
+                <h3>Student 1 Zi</h3>
+                <div class="price">95 <span>RON</span></div>
+                <ul>
+                    <li>Acces General 1 Zi</li>
+                    <li>Cea mai ieftină opțiune</li>
+                    <li>Necesită carnet vizat</li>
+                </ul>
+                <a href="https://www.iabilet.ro/"><button class="buy-btn">Cumpără acum</button></a>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-blue badge-premium">Premium</span>
+                <h3>Acces VIP 3 Zile</h3>
+                <div class="price">500 <span>RON</span></div>
+                <ul>
+                    <li>Acces Poarta VIP (Rapid)</li>
+                    <li>Acces Platformă VIP</li>
+                    <li>Bar Dedicat</li>
+                    <li>Cea mai bună vizibilitate</li>
+                </ul>
+                <a href="https://www.iabilet.ro/"><button class="buy-btn">Cumpără acum</button></a>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-blue badge-pachet-special">Pachet special</span>
+                <h3>Acces pe viață la festival</h3>
+                <div class="price">2500 <span>RON</span></div>
+                <ul>
+                    <li>Acces general la toate edițiile următoare</li>
+                    <li>Acces zona mâncare + băi</li>
+                    <li>Acces la toate scenele</li>
+                    <li>Alege ziua la checkout</li>
+                </ul>
+                <a href="https://www.iabilet.ro/"><button class="buy-btn">Cumpără acum</button></a>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <h4>Informații Importante!</h4>
+            <p>Pentru biletele de tip Elevi/Studenți, accesul în festival se face <strong>DOAR</strong> pe baza
+                biletului și a carnetului de elev/student vizat pe anul în curs, împreună cu un act de identitate. În
+                lipsa documentelor justificative, se va achita diferența până la prețul de Acces General la intrare.</p>
+        </section>
+
+        <section class="cta-bottom">
+            <h2>Nu te-am convins?</h2>
+            <p>Mai aruncă un ochi peste lista artiștilor!</p>
+            <a href="../Nivel2/artisti.html"><button class="large-btn">Click aici</button></a>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="footer-nav">
+            <a href="../Nivel1/index.html">SoundRise</a>
+            <a href="../Nivel2/festival.html">Festival</a>
+            <a href="../Nivel2/program.html">Program</a>
+            <a href="../Nivel2/artisti.html">Artiști</a>
+            <a href="../Nivel2/bilete.html" class="active">Bilete</a>
+            <a href="../Nivel2/blog.html">Blog</a>
+            <a href="../Nivel2/contact.html">Contact</a>
+        </nav>
+        <div class="footer-socials">
+            <a href="https://instagram.com" class="small-icon">
+                <img src="../Poze/instagram.png" alt="Instagram" width="20px" height="20px">
+            </a>
+            <a href="https://facebook.com" class="small-icon">
+                <img src="../Poze/facebook.png" alt="Instagram" width="20px" height="20px">
+            </a>
+            <a href="https://youtube.com" class="small-icon">
+                <img src="../Poze/youtube.png" alt="Instagram" width="20px" height="20px">
+            </a>
+        </div>
+        <div class="footer-line"></div>
+        <p class="copy">© 2026 SoundRise Oradea. Toate drepturile rezervate.</p>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

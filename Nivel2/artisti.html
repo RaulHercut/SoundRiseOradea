@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundRise Oradea - Festival</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        main {
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .pt-16 {
+            padding-top: 4rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .text-gray-200 {
+            color: #e5e7eb;
+            max-width: 42rem;
+            margin: 0 auto 4rem;
+            font-size: 0.875rem;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem 2rem;
+            max-width: 72rem;
+            margin: 0 auto 5rem;
+        }
+
+        .artist-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .artist-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 400;
+            color: white;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .max-w-\[240px\] {
+            max-width: 240px;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .artist-img {
+            border-radius: 2rem;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            margin-bottom: 0.75rem;
+            filter: brightness(0.9);
+            transition: filter 0.3s ease;
+        }
+
+        .artist-card:hover .artist-img {
+            filter: brightness(1.1);
+        }
+
+        .artist-card p {
+            font-size: 0.625rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #d1d5db;
+            margin-bottom: 0.75rem;
+            text-align: center;
+            padding: 0 0.5rem;
+        }
+
+        .details-btn {
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.45rem 1.3rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .details-btn:hover {
+            background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+            transform: translateY(-2px);
+        }
+
+        .details-btn a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .mt-16 {
+            margin-top: 4rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.875rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .btn-glass {
+            background: rgb(255, 3, 28);
+            color: white;
+            font-size: 1.25rem;
+            padding: 0.75rem 3rem;
+            border-radius: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-glass:hover {
+            background: rgba(220, 53, 69, 1);
+        }
+
+        .btn-glass a {
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            h1 {
+                font-size: 2.25rem;
+            }
+
+            .text-gray-200 {
+                font-size: 0.85rem;
+            }
+
+            .artist-card h3 {
+                font-size: 1.35rem;
+            }
+
+            .artist-card p {
+                font-size: 0.6rem;
+            }
+
+            .details-btn {
+                font-size: 0.65rem;
+                padding: 0.4rem 1.1rem;
+            }
+
+            h2 {
+                font-size: 1.625rem;
+            }
+
+            .btn-glass {
+                font-size: 1.1rem;
+                padding: 0.6rem 2.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.25rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .text-gray-200 {
+                font-size: 0.75rem;
+            }
+
+            .artist-card h3 {
+                font-size: 0.95rem;
+            }
+
+            .artist-card p {
+                font-size: 0.7rem !important;
+                text-align: center !important;
+                line-height: 1.4 !important;
+                padding: 0 0.5rem !important;
+                display: block !important;
+                margin-bottom: 0.75rem !important;
+            }
+
+            .details-btn {
+                font-size: 0.6rem;
+                padding: 0.35rem 0.9rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .btn-glass {
+                font-size: 0.9rem;
+                padding: 0.4rem 1.5rem;
+            }
+
+            .max-w-\[240px\] {
+                max-width: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="../Nivel1/index.html">
+                    <img src="../Poze/bannerHeader.png" alt="SoundRise Oradea" class="logo-banner" width="250px">
+                </a>
+            </div>
+            <button class="hamburger-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="../Nivel1/index.html">SoundRise</a></li>
+                    <li><a href="../Nivel2/festival.html">Festival</a></li>
+                    <li><a href="../Nivel2/program.html">Program</a></li>
+                    <li><a href="../Nivel2/artisti.html" class="active">Artiști</a></li>
+                    <li><a href="../Nivel2/bilete.html">Bilete</a></li>
+                    <li><a href="../Nivel2/blog.html">Blog</a></li>
+                    <li><a href="../Nivel2/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="mobile-menu-overlay">
+        <button class="mobile-menu-close" aria-label="Close menu">×</button>
+        <nav>
+            <ul>
+                <li><a href="../Nivel1/index.html">SoundRise</a></li>
+                <li><a href="../Nivel2/festival.html">Festival</a></li>
+                <li><a href="../Nivel2/program.html">Program</a></li>
+                <li><a href="../Nivel2/artisti.html" class="active">Artiști</a></li>
+                <li><a href="../Nivel2/bilete.html">Bilete</a></li>
+                <li><a href="../Nivel2/blog.html">Blog</a></li>
+                <li><a href="../Nivel2/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <div class="container mx-auto px-4 pt-16 text-center">
+
+            <h1 class="text-4xl md:text-5xl mb-4">Artiștii noștri</h1>
+            <p class="text-gray-200 max-w-2xl mx-auto mb-16 text-sm md:text-base font-light">
+                Descoperă lista excepțională a artiștilor care vor urca pe scena<br>SoundRise Oradea 2026
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-8 max-w-6xl mx-auto mb-20">
+
+                <div class="artist-card flex flex-col items-center group">
+                    <h3 class="text-2xl mb-3 font-normal">Speak</h3>
+                    <div class="w-full max-w-[240px] relative">
+                        <img src="../Poze/Speak.jpeg" alt="Speak"
+                            class="artist-img rounded-[2rem] w-full shadow-2xl mb-3 brightness-90 group-hover:brightness-110 transition duration-300">
+                    </div>
+                    <p class="text-[10px] uppercase tracking-wide text-gray-300 mb-3 text-center px-2">Cântăreț de
+                        muzică pop / hip-hop</p>
+                    <button class="details-btn" data-artist="Speak"><a href="../Nivel3/speak.html">Detalii</a></button>
+                </div>
+
+                <div class="artist-card flex flex-col items-center group">
+                    <h3 class="text-2xl mb-3 font-normal">Vladimir</h3>
+                    <div class="w-full max-w-[240px]">
+                        <img src="../Poze/VladimirV2.jpg" alt="Vladimir"
+                            class="artist-img rounded-[2rem] w-full shadow-2xl mb-3 brightness-90 group-hover:brightness-110 transition duration-300">
+                    </div>
+                    <p class="text-[10px] uppercase tracking-wide text-gray-300 mb-3 text-center px-2">Cântăreț de
+                        muzică pop / trap / hip-hop</p>
+                    <button class="details-btn" data-artist="Vladimir"><a
+                            href="../Nivel3/vladimir.html">Detalii</a></button>
+                </div>
+
+                <div class="artist-card flex flex-col items-center group">
+                    <h3 class="text-2xl mb-3 font-normal">Sami G</h3>
+                    <div class="w-full max-w-[240px]">
+                        <img src="../Poze/Sami G.jpeg" alt="Sami G"
+                            class="artist-img rounded-[2rem] w-full shadow-2xl mb-3 brightness-90 group-hover:brightness-110 transition duration-300">
+                    </div>
+                    <p class="text-[10px] uppercase tracking-wide text-gray-300 mb-3 text-center px-2">Cântăreț de
+                        muzică trap / hip-hop</p>
+                    <button class="details-btn" data-artist="Sami G"><a href="../Nivel3/samiG.html">Detalii</a></button>
+                </div>
+
+                <div class="artist-card flex flex-col items-center group">
+                    <h3 class="text-2xl mb-3 font-normal text-center">Alexandra Stan</h3>
+                    <div class="w-full max-w-[240px]">
+                        <img src="../Poze/Alexandra Stan.jpg" alt="Alexandra Stan"
+                            class="artist-img rounded-[2rem] w-full shadow-2xl mb-3 brightness-90 group-hover:brightness-110 transition duration-300">
+                    </div>
+                    <p class="text-[10px] uppercase tracking-wide text-gray-300 mb-3 text-center px-2">Cântăreață de
+                        muzică dance-pop</p>
+                    <button class="details-btn" data-artist="Alexandra Stan"><a
+                            href="../Nivel3/alexandraStan.html">Detalii</a></button>
+                </div>
+
+                <div class="artist-card flex flex-col items-center group">
+                    <h3 class="text-2xl mb-3 font-normal">Inna</h3>
+                    <div class="w-full max-w-[240px]">
+                        <img src="../Poze/Inna.png" alt="Inna"
+                            class="artist-img rounded-[2rem] w-full shadow-2xl mb-3 brightness-90 group-hover:brightness-110 transition duration-300">
+                    </div>
+                    <p class="text-[10px] uppercase tracking-wide text-gray-300 mb-3 text-center px-2">Cântăreață de
+                        muzică dance-pop</p>
+                    <button class="details-btn" data-artist="Inna"><a href="../Nivel3/inna.html">Detalii</a></button>
+                </div>
+
+                <div class="artist-card flex flex-col items-center group">
+                    <h3 class="text-2xl mb-3 font-normal text-center">Fedde Le Grand</h3>
+                    <div class="w-full max-w-[240px]">
+                        <img src="../Poze/Fedde Le Grand.jpg" alt="Fedde Le Grand"
+                            class="artist-img rounded-[2rem] w-full shadow-2xl mb-3 brightness-90 group-hover:brightness-110 transition duration-300">
+                    </div>
+                    <p class="text-[10px] uppercase tracking-wide text-gray-300 mb-3 text-center px-2">DJ /
+                        electro-house / house</p>
+                    <button class="details-btn" data-artist="Fedde Le Grand"><a
+                            href="../Nivel3/feddeLeGrand.html">Detalii</a></button>
+                </div>
+
+                <div class="artist-card flex flex-col items-center group">
+                    <h3 class="text-2xl mb-3 font-normal">Rareș</h3>
+                    <div class="w-full max-w-[240px]">
+                        <img src="../Poze/Rares.jpeg" alt="Rareș"
+                            class="artist-img rounded-[2rem] w-full shadow-2xl mb-3 brightness-90 group-hover:brightness-110 transition duration-300">
+                    </div>
+                    <p class="text-[10px] uppercase tracking-wide text-gray-300 mb-3 text-center px-2">Cântăreț de
+                        muzică pop / hip-hop</p>
+                    <button class="details-btn" data-artist="Rareș"><a href="../Nivel3/rares.html">Detalii</a></button>
+                </div>
+
+                <div class="artist-card flex flex-col items-center group">
+                    <h3 class="text-2xl mb-3 font-normal">Erika Isac</h3>
+                    <div class="w-full max-w-[240px]">
+                        <img src="../Poze/Erika Isac.jpeg" alt="Erika Isac"
+                            class="artist-img rounded-[2rem] w-full shadow-2xl mb-3 brightness-90 group-hover:brightness-110 transition duration-300">
+                    </div>
+                    <p class="text-[10px] uppercase tracking-wide text-gray-300 mb-3 text-center px-2">Cântăreață de
+                        muzică pop / rap / trap</p>
+                    <button class="details-btn" data-artist="Erika Isac"><a
+                            href="../Nivel3/erikaIsac.html">Detalii</a></button>
+                </div>
+
+                <div class="artist-card flex flex-col items-center group">
+                    <h3 class="text-2xl mb-3 font-normal">Alina Eremia</h3>
+                    <div class="w-full max-w-[240px]">
+                        <img src="../Poze/Alina Eremia.jpeg" alt="Alina Eremia"
+                            class="artist-img rounded-[2rem] w-full shadow-2xl mb-3 brightness-90 group-hover:brightness-110 transition duration-300">
+                    </div>
+                    <p class="text-[10px] uppercase tracking-wide text-gray-300 mb-3 text-center px-2">Cântăreață de
+                        muzică pop</p>
+                    <button class="details-btn" data-artist="Alina Eremia"><a
+                            href="../Nivel3/alinaEremia.html">Detalii</a></button>
+                </div>
+
+                <div class="artist-card flex flex-col items-center group">
+                    <h3 class="text-2xl mb-3 font-normal">Oscar</h3>
+                    <div class="w-full max-w-[240px]">
+                        <img src="../Poze/OSKY.jpg" alt="Oscar"
+                            class="artist-img rounded-[2rem] w-full shadow-2xl mb-3 brightness-90 group-hover:brightness-110 transition duration-300">
+                    </div>
+                    <p class="text-[10px] uppercase tracking-wide text-gray-300 mb-3 text-center px-2">Cântăreț de
+                        muzică rap / trap</p>
+                    <button class="details-btn" data-artist="Oscar"><a href="../Nivel3/oscar.html">Detalii</a></button>
+                </div>
+
+            </div>
+
+            <div class="mt-16 mb-8">
+                <h2 class="text-3xl font-normal mb-6">Programul complet</h2>
+                <button class="btn-glass text-white text-xl px-12 py-3 rounded-2xl hover:bg-white/30 transition"><a
+                        href="../Nivel2/program.html">Program</a></button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <nav class="footer-nav">
+            <a href="../Nivel1/index.html">SoundRise</a>
+            <a href="../Nivel2/festival.html">Festival</a>
+            <a href="../Nivel2/program.html">Program</a>
+            <a href="../Nivel2/artisti.html" class="active">Artiști</a>
+            <a href="../Nivel2/bilete.html">Bilete</a>
+            <a href="../Nivel2/blog.html">Blog</a>
+            <a href="../Nivel2/contact.html">Contact</a>
+        </nav>
+        <div class="footer-socials">
+            <a href="https://instagram.com" class="small-icon">
+                <img src="../Poze/instagram.png" alt="Instagram" width="20px" height="20px">
+            </a>
+            <a href="https://facebook.com" class="small-icon">
+                <img src="../Poze/facebook.png" alt="Instagram" width="20px" height="20px">
+            </a>
+            <a href="https://youtube.com" class="small-icon">
+                <img src="../Poze/youtube.png" alt="Instagram" width="20px" height="20px">
+            </a>
+        </div>
+        <div class="footer-line"></div>
+        <p class="copy">© 2026 SoundRise Oradea. Toate drepturile rezervate.</p>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

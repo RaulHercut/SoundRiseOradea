@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundRise Oradea - Festival</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 50px 0;
+        }
+        #dist {
+            text-align: justify;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .welcome-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .quick-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .quick-nav button {
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .quick-nav button:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .card {
+            background: rgba(180, 180, 180, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            overflow: hidden;
+            padding: 40px;
+            gap: 40px;
+        }
+
+        .card.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-content h2 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .card-content ul {
+            padding-left: 20px;
+        }
+
+        .card-content ul li {
+            margin-bottom: 10px;
+        }
+
+        .card-image {
+            flex: 1;
+        }
+
+        .card-image img {
+            width: 100%;
+            border-radius: 15px;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .zero-tolerance {
+            margin-top: 20px;
+            color: #770404;
+            font-weight: bold;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        #section5 {
+            flex-wrap: wrap;
+        }
+
+        #section5 .card-content {
+            flex: 1 1 45%;
+        }
+
+        #section5 .card-image {
+            flex: 1 1 45%;
+        }
+
+        #section5 .zero-tolerance {
+            flex: 1 1 100%;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 15px;
+                max-width: 450px;
+            }
+
+            .hero {
+                padding: 30px 0;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+                margin-bottom: 10px;
+            }
+
+            .hero .subtitle {
+                font-size: 0.9rem;
+                margin-bottom: 30px;
+            }
+
+            .welcome-box {
+                padding: 20px;
+                margin-bottom: 25px;
+                max-width: 100%;
+            }
+
+            .welcome-box h3 {
+                font-size: 1.1rem;
+                margin-bottom: 10px;
+            }
+
+            .welcome-box p {
+                font-size: 0.85rem;
+                line-height: 1.5;
+            }
+
+            .quick-nav {
+                flex-direction: row;
+                flex-wrap: nowrap;
+                gap: 6px;
+                margin-bottom: 30px;
+                justify-content: center;
+            }
+
+            .quick-nav button {
+                padding: 8px 8px;
+                font-size: 0.65rem;
+                flex: 1 1 auto;
+                min-width: 65px;
+                max-width: 95px;
+                white-space: normal;
+                line-height: 1.2;
+            }
+
+            .card {
+                flex-direction: column;
+                padding: 20px;
+                margin-bottom: 25px;
+                gap: 15px;
+            }
+
+            .card.reverse {
+                flex-direction: column;
+            }
+
+            #section5 {
+                flex-wrap: nowrap;
+            }
+
+            #section5 .card-content {
+                flex: 1 1 100%;
+            }
+
+            #section5 .card-image {
+                flex: 1 1 100%;
+            }
+
+            #section5 .zero-tolerance {
+                flex: 1 1 100%;
+            }
+
+            .card-content {
+                width: 100%;
+            }
+
+            .card-content h2 {
+                font-size: 1.2rem;
+                margin-bottom: 12px;
+                text-align: center;
+            }
+
+            .card-content p {
+                font-size: 0.8rem;
+                line-height: 1.5;
+            }
+
+            .card-content ul {
+                padding-left: 18px;
+                font-size: 0.8rem;
+            }
+
+            .card-content ul li {
+                margin-bottom: 8px;
+            }
+
+            .card-image {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .card-image img {
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+                display: block;
+            }
+
+            .zero-tolerance {
+                font-size: 0.75rem;
+                padding: 10px;
+                margin-top: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="../Nivel1/index.html">
+                    <img src="../Poze/bannerHeader.png" alt="SoundRise Oradea" class="logo-banner" width="250px">
+                </a>
+            </div>
+            <button class="hamburger-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="../Nivel1/index.html">SoundRise</a></li>
+                    <li><a href="../Nivel2/festival.html">Festival</a></li>
+                    <li><a href="../Nivel2/program.html">Program</a></li>
+                    <li><a href="../Nivel2/artisti.html">Artiști</a></li>
+                    <li><a href="../Nivel2/bilete.html">Bilete</a></li>
+                    <li><a href="../Nivel2/blog.html">Blog</a></li>
+                    <li><a href="../Nivel2/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="mobile-menu-overlay">
+        <button class="mobile-menu-close" aria-label="Close menu">×</button>
+        <nav>
+            <ul>
+                <li><a href="../Nivel1/index.html">SoundRise</a></li>
+                <li><a href="../Nivel2/festival.html">Festival</a></li>
+                <li><a href="../Nivel2/program.html">Program</a></li>
+                <li><a href="../Nivel2/artisti.html">Artiști</a></li>
+                <li><a href="../Nivel2/bilete.html">Bilete</a></li>
+                <li><a href="../Nivel2/blog.html">Blog</a></li>
+                <li><a href="../Nivel2/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Regulament Festival</h1>
+            <p class="subtitle">Informații importante pentru o experiență sigură și plăcută</p>
+            
+            <div class="welcome-box">
+                <h3>Bine ai venit!</h3>
+                <p id="dist">Pentru a asigura distracția și siguranța tuturor participanților, te rugăm să citești cu atenție regulile de mai jos. Participarea la eveniment implică acceptarea automată a acestui regulament.</p>
+            </div>
+
+            <div class="quick-nav">
+                <button onclick="scrollToSection('section1')">Acces</button>
+                <button onclick="scrollToSection('section2')">Obiecte interzise</button>
+                <button onclick="scrollToSection('section3')">Minori</button>
+                <button onclick="scrollToSection('section4')">Plăți</button>
+            </div>
+        </section>
+
+        <div id="section1" class="card">
+            <div class="card-content">
+                <h2>1. Acces & bilete</h2>
+                <ul>
+                    <li>Accesul se face exclusiv pe baza unui bilet valid scanat la intrare.</li>
+                    <li>Biletul scanat va fi preschimbat într-o brățară de acces.</li>
+                    <li><strong>Important:</strong> Nu rupeți și nu înstrăinați brățara. Brățările rupte sau lipite devin invalide.</li>
+                    <li>Organizatorii își rezervă dreptul de a verifica actul de identitate la intrare.</li>
+                    <li>Accesul este permis începând cu ora 16:00 în fiecare zi de festival.</li>
+                </ul>
+            </div>
+            <div class="card-image">
+                <img src="../Poze/pozza1.png" alt="Acces și Bilete">
+            </div>
+        </div>
+
+        <div id="section2" class="card reverse">
+            <div class="card-content">
+                <h2>2. Obiecte interzise</h2>
+                <p>Din motive de siguranță, este strict interzis accesul cu:</p>
+                <ul>
+                    <li>Droguri și substanțe stupefiante</li>
+                    <li>Spray-uri (inclusiv autoapărare/deodorant)</li>
+                    <li>Arme, cuțite sau obiecte contondente</li>
+                    <li>Sticle, recipiente de sticlă sau conserve</li>
+                </ul>
+            </div>
+            <div class="card-image">
+                <img src="../Poze/pozza2.png" alt="Obiecte Interzise">
+            </div>
+        </div>
+
+        <div id="section3" class="card">
+            <div class="card-content">
+                <h2>3. Accesul minorilor</h2>
+                <ul>
+                    <li>Copiii sub 12 ani au acces gratuit doar însoțiți de un părinte/tutore cu bilet valid.</li>
+                    <li>Minorii între 14 și 18 ani au nevoie de bilet valid și o declarație parentală semnată.</li>
+                    <li>Este interzis consumul de alcool și tutun pentru persoanele sub 18 ani.</li>
+                </ul>
+            </div>
+            <div class="card-image">
+                <img src="../Poze/pozza3.png" alt="Acces Minorilor">
+            </div>
+        </div>
+
+        <div id="section4" class="card reverse">
+            <div class="card-content">
+                <h2>4. Sistemul de plată</h2>
+                <p>În festival nu veți avea nevoie de bani cash!</p>
+                <ul>
+                    <li>Plățile la baruri și food court se fac doar cu brățara de festival.</li>
+                    <li>Poți încărca brățara online sau la punctele "Top-up" din incintă.</li>
+                    <li>Restituirea banilor rămași (Refund) se poate face online în termen de 5 zile după festival.</li>
+                </ul>
+            </div>
+            <div class="card-image">
+                <img src="../Poze/pozza4.png" alt="Sistem de plată">
+            </div>
+        </div>
+
+        <div id="section5" class="card">
+            <div class="card-content">
+                <h2>5. Siguranță & Prim ajutor</h2>
+                <p>În incinta festivalului există un punct de Prim Ajutor marcat vizibil pe hartă. În caz de urgență, adresați-vă imediat celui mai apropiat agent de securitate sau membru al staff-ului.</p>
+            </div>
+            <div class="card-image">
+                <img src="../Poze/pozza5.png" alt="Siguranță și Prim Ajutor">
+            </div>
+            <div class="zero-tolerance">Zero toleranță pentru violență sau hărțuire!</div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Ne poți urmări și pe rețelele de socializare</p>
+        <div class="footer-socials">
+            <a href="https://instagram.com" class="small-icon">
+                <img src="../Poze/instagram.png" alt="Instagram" width="20px" height="20px">
+            </a>
+            <a href="https://facebook.com" class="small-icon">
+                <img src="../Poze/facebook.png" alt="Instagram" width="20px" height="20px">
+            </a>
+            <a href="https://youtube.com" class="small-icon">
+                <img src="../Poze/youtube.png" alt="Instagram" width="20px" height="20px">
+            </a>
+        </div>
+        <div class="footer-line"></div>
+        <p class="copy">© 2026 SoundRise Oradea. Toate drepturile rezervate.</p>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    </script>
+    <script src="../script.js"></script>
+</body>
+
+</html>

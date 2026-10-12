@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundRise Oradea - Festival</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .content {
+            text-align: center;
+            padding: 40px 5%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .dates {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .top-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .indicator-pill {
+            padding: 10px 35px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .indicator-pill.pink {
+            background: #d81b8e;
+        }
+
+        .day-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 60px 0 40px 0;
+            width: 100%;
+        }
+
+        .day-divider .line {
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+            max-width: 300px;
+        }
+
+        .day-pill.blue {
+            background: #3f51b5;
+            padding: 10px 40px;
+            border-radius: 25px;
+            margin: 0 20px;
+            font-size: 16px;
+            min-width: 150px;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        .artist-card {
+            background: rgba(135, 120, 120, 0.45);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .artist-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: none;
+        }
+
+        .card-info {
+            padding: 25px 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .time {
+            font-size: 15px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .stage {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .extra {
+            font-size: 12px;
+            margin-top: auto;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .friday-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        .friday-vladimir {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .friday-sami {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .friday-alexandra {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .friday-oscar {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        @media (min-width: 601px) and (max-width: 1024px) {
+            h1 {
+                font-size: calc(2.5rem - 5px);
+                margin-bottom: 5px;
+            }
+
+            .dates {
+                font-size: calc(1.2rem - 2px);
+                margin-bottom: 25px;
+            }
+
+            .top-indicators {
+                gap: 12px;
+                margin-bottom: 40px;
+            }
+
+            .indicator-pill {
+                padding: 8px 28px;
+                font-size: 13px;
+            }
+
+            .day-divider {
+                margin: 50px 0 30px 0;
+            }
+
+            .day-pill.blue {
+                padding: 8px 32px;
+                font-size: 14px;
+                min-width: 130px;
+            }
+
+            .schedule-grid {
+                gap: 12px;
+                padding-bottom: 30px;
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 700px;
+                margin: 0 auto;
+            }
+
+            .artist-card {
+                border-radius: 15px;
+            }
+
+            .artist-card img {
+                height: 140px;
+            }
+
+            .card-info {
+                padding: 12px 10px;
+            }
+
+            .card-info h3 {
+                font-size: 0.85rem;
+                margin-bottom: 8px;
+            }
+
+            .time {
+                font-size: 10px;
+                margin-bottom: 8px;
+            }
+
+            .stage {
+                font-size: 10px;
+                margin-bottom: 6px;
+            }
+
+            .extra {
+                font-size: 8px;
+            }
+
+            .friday-grid {
+                gap: 12px;
+                max-width: 500px;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem !important;
+                margin-bottom: 5px;
+            }
+
+            .dates {
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+
+            .top-indicators {
+                gap: 10px;
+                margin-bottom: 30px;
+                flex-wrap: wrap;
+            }
+
+            .indicator-pill {
+                padding: 6px 20px;
+                font-size: 12px;
+            }
+
+            .day-divider {
+                margin: 40px 0 25px 0;
+            }
+
+            .day-pill.blue {
+                padding: 6px 25px;
+                font-size: 13px;
+                min-width: 110px;
+            }
+
+            .schedule-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                padding-bottom: 25px;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .friday-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .friday-vladimir,
+            .friday-sami,
+            .friday-alexandra,
+            .friday-oscar {
+                grid-column: auto;
+            }
+
+            .friday-vladimir {
+                grid-row: auto;
+            }
+
+            .friday-sami {
+                grid-row: auto;
+            }
+
+            .friday-alexandra {
+                grid-row: auto;
+            }
+
+            .friday-oscar {
+                grid-row: auto;
+            }
+
+            .centered-card {
+                grid-column: 1 / -1;
+                max-width: 180px;
+                margin: 0 auto;
+            }
+
+            .artist-card {
+                border-radius: 15px;
+            }
+
+            .artist-card img {
+                height: 140px;
+            }
+
+            .card-info {
+                padding: 12px;
+            }
+
+            .card-info h3 {
+                font-size: 0.95rem;
+                margin-bottom: 8px;
+            }
+
+            .time {
+                font-size: 11px;
+                margin-bottom: 8px;
+            }
+
+            .stage {
+                font-size: 11px;
+                margin-bottom: 6px;
+            }
+
+            .extra {
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="../Nivel1/index.html">
+                    <img src="../Poze/bannerHeader.png" alt="SoundRise Oradea" class="logo-banner" width="250px">
+                </a>
+            </div>
+            <button class="hamburger-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="../Nivel1/index.html">SoundRise</a></li>
+                    <li><a href="../Nivel2/festival.html">Festival</a></li>
+                    <li><a href="../Nivel2/program.html" class="active">Program</a></li>
+                    <li><a href="../Nivel2/artisti.html">Artiști</a></li>
+                    <li><a href="../Nivel2/bilete.html">Bilete</a></li>
+                    <li><a href="../Nivel2/blog.html">Blog</a></li>
+                    <li><a href="../Nivel2/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="mobile-menu-overlay">
+        <button class="mobile-menu-close" aria-label="Close menu">×</button>
+        <nav>
+            <ul>
+                <li><a href="../Nivel1/index.html">SoundRise</a></li>
+                <li><a href="../Nivel2/festival.html">Festival</a></li>
+                <li><a href="../Nivel2/program.html" class="active">Program</a></li>
+                <li><a href="../Nivel2/artisti.html">Artiști</a></li>
+                <li><a href="../Nivel2/bilete.html">Bilete</a></li>
+                <li><a href="../Nivel2/blog.html">Blog</a></li>
+                <li><a href="../Nivel2/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main class="content">
+        <section class="intro">
+            <h1>Program Festival</h1>
+            <p class="dates">14 - 16 august 2026</p>
+
+            <div class="top-indicators">
+                <span class="indicator-pill pink">Vineri</span>
+                <span class="indicator-pill pink">Sâmbătă</span>
+                <span class="indicator-pill pink">Duminică</span>
+            </div>
+        </section>
+
+        <div class="day-divider">
+            <div class="line"></div>
+            <div class="day-pill blue">Vineri</div>
+            <div class="line"></div>
+        </div>
+
+        <div class="schedule-grid friday-grid">
+            <div class="artist-card friday-vladimir">
+                <img src="../Poze/VladimirV2.jpg" alt="Vladimir">
+                <div class="card-info">
+                    <h3>Vladimir</h3>
+                    <p class="time">⌚ 19:00 - 20:00</p>
+                    <p class="stage">Cântăreț de muzică pop / trap / hip-hop</p>
+                </div>
+            </div>
+            <div class="artist-card friday-sami">
+                <img src="../Poze/Sami G.jpeg" alt="Sami G">
+                <div class="card-info">
+                    <h3>Sami G</h3>
+                    <p class="time">⌚ 20:15 - 21:30</p>
+                    <p class="stage">Cântăreț de muzică trap / hip-hop</p>
+                </div>
+            </div>
+            <div class="artist-card friday-alexandra">
+                <img src="../Poze/Alexandra Stan.jpg" alt="Alexandra Stan">
+                <div class="card-info">
+                    <h3>Alexandra Stan</h3>
+                    <p class="time">⌚ 21:45 - 23:30</p>
+                    <p class="stage">Cântăreață de muzică dance-pop</p>
+                </div>
+            </div>
+            <div class="artist-card friday-oscar">
+                <img src="../Poze/Oscar.jpeg" alt="Oscar">
+                <div class="card-info">
+                    <h3>Oscar</h3>
+                    <p class="time">⌚ 23:45 - 01:10</p>
+                    <p class="stage">Cântăreț de muzică rap / trap</p>
+                    <p class="extra">+ Închiderea scenei principale +<br><strong>Foc de artificii</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="day-divider">
+            <div class="line"></div>
+            <div class="day-pill blue">Sâmbătă</div>
+            <div class="line"></div>
+        </div>
+
+        <div class="schedule-grid">
+            <div class="artist-card">
+                <img src="../Poze/Fedde Le Grand.jpg" alt="Fedde Le Grand">
+                <div class="card-info">
+                    <h3>Fedde Le Grand</h3>
+                    <p class="time">⌚ 19:00 - 20:00</p>
+                    <p class="stage">DJ / electro-house / house</p>
+                </div>
+            </div>
+            <div class="artist-card">
+                <img src="../Poze/Rares.jpeg" alt="Rareș">
+                <div class="card-info">
+                    <h3>Rareș</h3>
+                    <p class="time">⌚ 20:15 - 21:30</p>
+                    <p class="stage">Cântăreț de muzică pop / hip-hop</p>
+                </div>
+            </div>
+            <div class="artist-card centered-card">
+                <img src="../Poze/Inna.png" alt="Inna">
+                <div class="card-info">
+                    <h3>Inna</h3>
+                    <p class="time">⌚ 21:45 - 23:30</p>
+                    <p class="stage">Cântăreață de muzică dance-pop</p>
+                    <p class="extra">+ Închiderea serii +<br><strong>Foc de artificii</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="day-divider">
+            <div class="line"></div>
+            <div class="day-pill blue">Duminică</div>
+            <div class="line"></div>
+        </div>
+
+        <div class="schedule-grid">
+            <div class="artist-card">
+                <img src="../Poze/Speak.jpeg" alt="Speak">
+                <div class="card-info">
+                    <h3>Speak</h3>
+                    <p class="time">⌚ 19:00 - 20:00</p>
+                    <p class="stage">Cântăreț de muzică pop / hip-hop</p>
+                </div>
+            </div>
+            <div class="artist-card">
+                <img src="../Poze/Alina Eremia.jpeg" alt="Alina Eremia">
+                <div class="card-info">
+                    <h3>Alina Eremia</h3>
+                    <p class="time">⌚ 20:15 - 21:30</p>
+                    <p class="stage">Cântăreață de muzică pop</p>
+                </div>
+            </div>
+            <div class="artist-card centered-card">
+                <img src="../Poze/Erika Isac.jpeg" alt="Erika Isac">
+                <div class="card-info">
+                    <h3>Erika Isac</h3>
+                    <p class="time">⌚ 23:35 - 00:00</p>
+                    <p class="stage">Cântăreață de muzică pop / rap / trap</p>
+                    <p class="extra">+ Închiderea scenei principale +<br><strong>Foc final de artificii</strong></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <nav class="footer-nav">
+            <a href="../Nivel1/index.html">SoundRise</a>
+            <a href="../Nivel2/festival.html">Festival</a>
+            <a href="../Nivel2/program.html" class="active">Program</a>
+            <a href="../Nivel2/artisti.html">Artiști</a>
+            <a href="../Nivel2/bilete.html">Bilete</a>
+            <a href="../Nivel2/blog.html">Blog</a>
+            <a href="../Nivel2/contact.html">Contact</a>
+        </nav>
+        <div class="footer-socials">
+            <a href="https://instagram.com" class="small-icon">
+                <img src="../Poze/instagram.png" alt="Instagram" width="20px" height="20px">
+            </a>
+            <a href="https://facebook.com" class="small-icon">
+                <img src="../Poze/facebook.png" alt="Instagram" width="20px" height="20px">
+            </a>
+            <a href="https://youtube.com" class="small-icon">
+                <img src="../Poze/youtube.png" alt="Instagram" width="20px" height="20px">
+            </a>
+        </div>
+        <div class="footer-line"></div>
+        <p class="copy">© 2026 SoundRise Oradea. Toate drepturile rezervate.</p>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>
